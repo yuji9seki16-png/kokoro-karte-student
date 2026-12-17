@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>心のカルテ Student | カモシカのコンサル</title>
+<title>強みのカルテ Student | カモシカのコンサル</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Hiragino Kaku Gothic Pro','Noto Sans JP',system-ui,sans-serif;background:#faf8f4;color:#2c2c2c;min-height:100vh;line-height:1.7}
@@ -809,7 +809,7 @@ function getArchetype(top,second,balanced){
     science:"大豆＋麹＋塩のシンプルな材料から、カビ・酵母・乳酸菌の三者が複合発酵して生まれる。旨味（グルタミン酸）は多様なアミノ酸の集合体。「味噌汁一杯三里（約12km）の力」と言われるほど、昔から日本人の活力の源。いろんな発酵食品を作るのが難しい人の、毎日の相棒。代表的な発酵食品：味噌・醤油",
     desc:"特定の個性が突出しているわけではないが、どんな場にも馴染んで旨みを加える。お味噌汁のように、いるだけで「気力がすっと整う」と感じてもらえる存在。「この人、なんかいいよね」と言われる、毎日の相棒タイプ。",
     stress:"「あなたらしさって何？」と問われると答えにくい。核が見えにくく、自分でも自分の強みがわかりにくい。",
-    growth:"自分の「旨み成分（核）」を言語化することが次のステップ。心のカルテを繰り返すことで輪郭が出てくる。"};
+    growth:"自分の「旨み成分（核）」を言語化することが次のステップ。強みのカルテを繰り返すことで輪郭が出てくる。"};
 
   const m={
     'ac_exp': KOJI,
@@ -1084,7 +1084,7 @@ function renderWelcome(){
   app.innerHTML=`
   <div class="header">
     <div class="brand">カモシカのコンサル</div>
-    <div class="title">心のカルテ <span style="font-size:0.55em;color:#8b5e3c;letter-spacing:.1em">Student</span></div>
+    <div class="title">強みのカルテ <span style="font-size:0.55em;color:#8b5e3c;letter-spacing:.1em">Student</span></div>
     <div class="subtitle">問いに向き合うことで、自分の立体像を見つける</div>
   </div>
   <div class="section-intro" style="padding-top:28px">
@@ -1093,7 +1093,7 @@ function renderWelcome(){
       頭で考えすぎず、最初に浮かんだ感覚で選んでください。<br><br>
       5つのテーマ、15〜20分ほどかけてどうぞ。<br><br>
       意識レベル・思考回路・強みの向き・動機の燃料・怒りの根っこ、<br>
-      5つの視点から「心のカルテ」を生成します。<br><br>
+      5つの視点から「強みのカルテ」を生成します。<br><br>
       <span style="font-size:.9em;color:#8b5e3c">結果はカモシカのコンサルに届き、カルテ作りにだけ使います。</span>
     </p>
     <input class="name-input" type="text" id="nameInput" placeholder="お名前を入力してください" maxlength="30">
@@ -1209,7 +1209,7 @@ function renderResults(){
   <div class="results">
     <div class="results-header">
       <div class="brand">カモシカのコンサル</div>
-      <div class="results-title">心のカルテ【簡易レポート】</div>
+      <div class="results-title">強みのカルテ【簡易レポート】</div>
       <div class="results-date">${today}</div>
       <div class="results-name">${state.userName}</div>
     </div>
@@ -1402,7 +1402,7 @@ async function submitResults(){
   const _styles  = document.querySelector('style').outerHTML;
   const _appHtml = document.getElementById('app').outerHTML;
   const _today   = new Date().toLocaleDateString('ja-JP',{year:'numeric',month:'long',day:'numeric'});
-  const _htmlSnap = `<!DOCTYPE html>\n<html lang="ja">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n<title>心のカルテ — ${state.userName}（${_today}）</title>\n${_styles}\n</head>\n<body>\n${_appHtml}\n</body>\n</html>`;
+  const _htmlSnap = `<!DOCTYPE html>\n<html lang="ja">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n<title>強みのカルテ — ${state.userName}（${_today}）</title>\n${_styles}\n</head>\n<body>\n${_appHtml}\n</body>\n</html>`;
 
   // ── Student版：外部送信は行わず、この端末にファイル保存する ──
   // TSVは大人版スプレッドシートと同じ31列順（row_to_input.py にそのまま渡せる）
@@ -1432,8 +1432,8 @@ async function submitResults(){
   };
   const day=`${now.getFullYear()}${pad(now.getMonth()+1)}${pad(now.getDate())}`;
   try{
-    dl(`心のカルテStudent_結果データ_${state.userName}_${day}.txt`, tsvRow, 'text/plain');
-    dl(`心のカルテStudent_${state.userName}_${day}.html`, _htmlSnap, 'text/html');
+    dl(`強みのカルテStudent_結果データ_${state.userName}_${day}.txt`, tsvRow, 'text/plain');
+    dl(`強みのカルテStudent_${state.userName}_${day}.html`, _htmlSnap, 'text/html');
     showToast('✅ 結果を2つのファイルとして保存しました（ダウンロードフォルダ）','ok');
   }catch(e){
     console.warn('保存エラー:', e.message);
@@ -1579,7 +1579,7 @@ async function saveHTML(){
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>心のカルテ — ${state.userName}（${today}）</title>
+<title>強みのカルテ — ${state.userName}（${today}）</title>
 ${styles}
 </head>
 <body>
@@ -1590,7 +1590,7 @@ ${appHtml}
   const ts = new Date().toISOString().slice(0,16).replace('T','_').replace(':','');
   const dl = document.createElement('a');
   dl.href = 'data:text/html;charset=utf-8,' + encodeURIComponent(html);
-  dl.download = `心のカルテ_${state.userName}_${ts}.html`;
+  dl.download = `強みのカルテ_${state.userName}_${ts}.html`;
   dl.click();
   setActionStatus('✓ HTML保存済み（ダウンロードフォルダ）');
 }
